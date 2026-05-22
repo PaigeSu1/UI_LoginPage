@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+
+   <!-- This is the font for inserting icons into website -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+
+<body>
+  <div class="container-register">
+    <div class="glass-card">
+      <h1>Register</h1>
+      <form class = "register-form">
+        <!-- registration fields here -->
+         <div class="input-box">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <input type="text" placeholder="Enter your username" required />
+            <label>Username</label>
+            
+         </div>
+
+         <div class="input-box">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <input type="email" placeholder="Enter your email" required />
+            <label>Email</label>
+         </div>
+
+         <div class="input-box">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            <input type="password" placeholder="Enter your password" required />
+            <label>Password</label>
+         </div>
+
+         <button type="submit" class="btn">Register</button>
+
+      </form>
+      <div class="register-link">
+        Already have an account? <a href="index.html">Login</a>
+      </div>
+    </div>
+  </div>
+
+
+ <!-- How to make the element float with each other-->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+
+        
+    </div> 
+</body>
+  <script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const card = document.querySelector('.glass-card');
+    if(card){
+      card.classList.add('flip-in');
+      card.addEventListener('animationend', function handler(){
+        card.classList.remove('flip-in');
+        card.removeEventListener('animationend', handler);
+      });
+    }
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const href = a.getAttribute('href');
+      if(!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('http')) return;
+      a.addEventListener('click', function(e){
+        if(e.ctrlKey || e.metaKey) return;
+        e.preventDefault();
+        if(!card){ window.location = href; return; }
+        card.classList.add('flipping');
+        card.addEventListener('animationend', function handler(){
+          window.location = href;
+          card.removeEventListener('animationend', handler);
+        });
+      });
+    });
+  });
+  </script>
+</html>

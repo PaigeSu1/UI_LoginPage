@@ -1,0 +1,98 @@
+<!-- This code show how to make a generic loging form on a website -->
+<!-- The form includes fields for username and password, a remember me checkbox, and a forgot password link -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- This is the CSS file linking part -->
+    <link rel="stylesheet" href="style.css">
+
+        <!-- This is the font for inserting icons into website -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-card">
+
+            <h1> Login Form</h1>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                    <input type="text" id="username" placeholder="Enter your username" required />
+                </div>
+
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required />
+                </div>
+                
+                <div class="remember-forgot">
+                    <div class="remember">
+                        <input type="checkbox" id="remember" />
+                        <label for="remember">Remember Me</label>
+                    </div>
+
+                    <div class="forgot">
+                        <a href="forgot-password.html">Forgot Password?</a>
+                    </div>
+                </div>
+             
+                <button type="submit" class="btn">Login</button>
+
+                <div class="register-link">
+                    Don't have an account? <a href="register.html">Register</a>
+                </div>
+
+            </form>
+        </div>        
+    </div>
+
+    <!-- How to make the element float with each other-->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+
+    </div>
+</body>
+<script>
+// Intercept same-page link clicks to animate the .glass-card before navigation
+document.addEventListener('DOMContentLoaded', function(){
+    const card = document.querySelector('.glass-card');
+    // play flip-in on load
+    if(card){
+        card.classList.add('flip-in');
+        card.addEventListener('animationend', function handler(){
+            card.classList.remove('flip-in');
+            card.removeEventListener('animationend', handler);
+        });
+    }
+
+    document.querySelectorAll('a[href]').forEach(a=>{
+        const href = a.getAttribute('href');
+        // only intercept local html links
+        if(!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('http')) return;
+        a.addEventListener('click', function(e){
+            // allow ctrl/cmd clicks to open in new tab
+            if(e.ctrlKey || e.metaKey) return;
+            e.preventDefault();
+            if(!card){ window.location = href; return; }
+            card.classList.add('flipping');
+            card.addEventListener('animationend', function handler(){
+                window.location = href;
+                card.removeEventListener('animationend', handler);
+            });
+        });
+    });
+});
+</script>
+</html>
